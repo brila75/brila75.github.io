@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欧日产韩国_日韩影视解说社区_原创高清视频平台</title>
+<meta name="description" content="欧日产韩国官方网站，专注日韩影视与流行文化的原创高清视频社区，汇聚专业创作者与企业级内容生态，提供值得信赖的日韩影像内容。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f2a3a'/%3E%3Ccircle cx='27' cy='32' r='9' fill='%23ff6b5b'/%3E%3Cpath d='M36 23l14 9-14 9z' fill='%23f6d365'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1f2a3a;
+    --ink-2:#33415a;
+    --muted:#6b7a90;
+    --line:#e3e8f0;
+    --bg:#f7f9fc;
+    --card:#ffffff;
+    --accent:#ff6b5b;
+    --accent-2:#f6d365;
+    --blue:#2f6df6;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(31,42,58,.08);
+    --sticky:118px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--sticky)}
+  body{
+    margin:0;font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{width:min(1180px,94%);margin:0 auto}
+  h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:800;letter-spacing:.2px}
+  h1{font-size:clamp(28px,4.4vw,52px)}
+  h2{font-size:clamp(22px,2.6vw,32px)}
+  h3{font-size:clamp(17px,1.8vw,20px)}
+  p{margin:0}
+  .muted{color:var(--muted)}
+  .kw{color:var(--accent);font-weight:700}
+
+  /* ---------- 公告条 + 页头 吸顶 ---------- */
+  .top-stack{position:sticky;top:0;z-index:60}
+  .notice{
+    background:linear-gradient(90deg,#20304a,#2b3f61 60%,#37476b);
+    color:#e8eefb;font-size:13.5px;padding:9px 0;
+  }
+  .notice .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .notice .tag{
+    background:var(--accent);color:#fff;font-weight:700;border-radius:999px;
+    padding:2px 10px;font-size:12px;letter-spacing:1px;flex-shrink:0;
+  }
+  .notice-list{display:flex;gap:18px;flex-wrap:wrap;overflow:hidden}
+  .notice-list span{opacity:.92;white-space:nowrap}
+  .notice-list span::before{content:"·";margin-right:8px;color:var(--accent-2)}
+  .notice-list span:first-child::before{display:none}
+
+  header.site{
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;gap:22px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:.5px;flex-shrink:0}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#20304a,#ff6b5b);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900}
+  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1.4px}
+  nav.main{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+  nav.main a{padding:7px 12px;border-radius:9px;font-size:14.5px;font-weight:600;color:var(--ink-2);transition:.18s}
+  nav.main a:hover,nav.main a.active{background:#eef3fb;color:var(--blue)}
+  .nav-tools{display:flex;align-items:center;gap:10px}
+  .search{display:flex;align-items:center;background:#f0f4fa;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;gap:8px}
+  .search input{border:0;background:transparent;outline:none;font-size:14px;width:180px;color:var(--ink)}
+  .search button{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:700;transition:.18s}
+  .search button:hover{background:var(--blue)}
+  .btn{border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(255,107,91,.28)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+  .burger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-size:18px;line-height:1}
+  @media(max-width:960px){
+    nav.main{display:none;order:4;flex-basis:100%;flex-direction:column;padding-top:8px;border-top:1px dashed var(--line);margin-top:4px}
+    nav.main.open{display:flex}
+    nav.main a{padding:11px 12px}
+    .navbar{flex-wrap:wrap}
+    .search input{width:120px}
+    .burger{display:block}
+    .nav-tools{margin-left:auto}
+    .notice-list{font-size:12.5px;gap:12px}
+    :root{--sticky:150px}
+  }
+
+  /* ---------- 首屏 ---------- */
+  section{scroll-margin-top:var(--sticky)}
+  .hero{padding:52px 0 40px;background:
+    radial-gradient(900px 340px at 88% -10%,rgba(255,107,91,.10),transparent 70%),
+    radial-gradient(700px 300px at 5% 0%,rgba(47,109,246,.09),transparent 65%);}
+  .hero-grid{display:grid;grid-template-columns:5fr 5fr;gap:44px;align-items:center}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--ink-2);box-shadow:var(--shadow)}
+  .hero-eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+  .hero h1{margin:18px 0 14px}
+  .hero h1 em{font-style:normal;color:var(--accent);position:relative}
+  .hero-lead{color:var(--ink-2);font-size:16.5px;max-width:52ch}
+  .hero-intro{margin-top:16px;color:var(--muted);font-size:15px;background:#fff;border-left:4px solid var(--accent-2);border-radius:0 12px 12px 0;padding:14px 18px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+  .stat b{font-size:clamp(20px,2.4vw,27px);display:block;color:var(--ink)}
+  .stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+  .hero-visual{position:relative}
+  .hero-visual .main-shot{border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(31,42,58,.22);aspect-ratio:16/11;border:6px solid #fff}
+  .hero-visual .main-shot svg{width:100%;height:100%;display:block}
+  .hero-float{position:absolute;left:-14px;bottom:22px;background:#fff;border-radius:14px;box-shadow:0 16px 36px rgba(31,42,58,.16);padding:12px 16px;display:flex;align-items:center;gap:12px}
+  .hero-float .play-dot{width:38px;height:38px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:14px}
+  .hero-float b{font-size:13.5px;display:block}
+  .hero-float span{font-size:12px;color:var(--muted)}
+  .hero-badge{position:absolute;right:16px;top:16px;background:rgba(31,42,58,.86);color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.5px}
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-visual{order:-1}
+    .hero-float{left:8px}
+  }
+
+  /* ---------- 通用 section 头 ---------- */
+  .sec{padding:56px 0}
+  .sec.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .sec-head p{color:var(--muted);font-size:15px;max-width:60ch;margin-top:6px}
+  .kicker{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+
+  /* ---------- 焦点内容 ---------- */
+  .focus-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px}
+  .focus-main{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .focus-main .cover{aspect-ratio:16/9;overflow:hidden}
+  .focus-main .cover svg{width:100%;height:100%}
+  .focus-main .body{padding:22px 24px 24px}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tag{font-size:12px;font-weight:700;color:var(--blue);background:#eef3fe;border-radius:999px;padding:3px 10px}
+  .tag.hot{color:#c2410c;background:#fff1ea}
+  .focus-main .meta,.v-item .meta{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12.5px;flex-wrap:wrap;margin-top:12px}
+  .focus-side{display:flex;flex-direction:column;gap:14px}
+  .side-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;transition:.2s}
+  .side-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cfdcf2}
+  .side-num{flex-shrink:0;width:32px;height:32px;border-radius:10px;background:#f0f4fa;color:var(--blue);font-weight:900;display:grid;place-items:center;font-size:14px}
+  .side-card h3{font-size:16px}
+  .side-card p{font-size:13px;color:var(--muted);margin-top:5px}
+  @media(max-width:900px){.focus-grid{grid-template-columns:1fr}}
+
+  /* ---------- 视频流 ---------- */
+  .video-list{display:flex;flex-direction:column;gap:14px}
+  .v-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;transition:.2s}
+  .v-item:hover{box-shadow:var(--shadow);border-color:#cfdcf2}
+  .v-item.with-thumb{grid-template-columns:150px minmax(0,1fr) auto;align-items:center}
+  .v-thumb{aspect-ratio:16/9;border-radius:12px;overflow:hidden;flex-shrink:0}
+  .v-thumb svg{width:100%;height:100%}
+  .v-item h3{font-size:16.5px}
+  .v-item .desc{font-size:13.5px;color:var(--muted);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .v-actions{display:flex;align-items:center;gap:8px;align-self:center;flex-wrap:wrap;justify-content:flex-end}
+  .act{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;transition:.18s}
+  .act:hover{border-color:var(--accent);color:var(--accent)}
+  .act.liked{background:#fff1ee;border-color:var(--accent);color:var(--accent)}
+  .act.saved{background:#eef8f1;border-color:#31a463;color:#248a51}
+  @media(max-width:760px){
+    .v-item,.v-item.with-thumb{grid-template-columns:1fr}
+    .v-actions{justify-content:flex-start}
+    .v-thumb{width:100%}
+  }
+
+  /* ---------- 关键词解析 ---------- */
+  .parse{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 32px;box-shadow:var(--shadow)}
+  .parse h3{margin-top:26px;color:var(--ink);display:flex;align-items:center;gap:10px}
+  .parse h3:first-child{margin-top:0}
+  .parse h3::before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:inline-block}
+  .parse p{margin-top:10px;color:#3b4a61;font-size:15px}
+  .parse .quote{background:#f5f8fe;border-radius:12px;padding:14px 18px;font-size:14.5px;color:var(--ink-2);margin-top:16px;border-left:4px solid var(--blue)}
+
+  /* ---------- 专题 ---------- */
+  .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .topic{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .topic:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .topic .tcover{aspect-ratio:16/9;overflow:hidden}
+  .topic .tcover svg{width:100%;height:100%}
+  .topic .tbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .status{font-size:11.5px;font-weight:800;letter-spacing:.5px;padding:3px 10px;border-radius:999px;display:inline-block;width:max-content}
+  .status.on{background:#eafaf1;color:#1c8a52}
+  .status.end{background:#f1f3f7;color:#79879c}
+  .status.new{background:#fff1ea;color:#c2410c}
+  .topic ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;border-top:1px dashed var(--line);padding-top:12px}
+  .topic li{font-size:13.5px;color:var(--ink-2);display:flex;gap:8px}
+  .topic li::before{content:"▸";color:var(--accent);flex-shrink:0}
+  @media(max-width:900px){.topic-grid{grid-template-columns:1fr}}
+
+  /* ---------- 作者矩阵 ---------- */
+  .authors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .author{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;gap:16px;transition:.2s}
+  .author:hover{box-shadow:var(--shadow);border-color:#cfdcf2}
+  .avatar{width:60px;height:60px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px;letter-spacing:1px}
+  .author h3{font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .author .field{font-size:12px;font-weight:700;color:var(--blue);background:#eef3fe;border-radius:999px;padding:2px 9px}
+  .author .nums{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:7px;flex-wrap:wrap}
+  .author .nums b{color:var(--ink)}
+  .author p{font-size:13.5px;color:var(--ink-2);margin-top:8px}
+  .author .more{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent);background:none;border:0;padding:0}
+  @media(max-width:860px){.authors{grid-template-columns:1fr}}
+
+  /* ---------- 数据榜单 ---------- */
+  .board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .board{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .board h3{display:flex;align-items:center;gap:8px;font-size:17px;margin-bottom:14px}
+  .board h3 i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+  .board.two h3 i{background:var(--blue)}
+  .board.three h3 i{background:#31a463}
+  .board ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+  .board li{display:flex;gap:11px;align-items:flex-start;font-size:14px}
+  .board li .rk{font-weight:900;color:var(--muted);width:20px;flex-shrink:0;font-size:13px}
+  .board li .rk.top{color:var(--accent)}
+  .board li b{font-weight:700;display:block}
+  .board li span{font-size:12px;color:var(--muted)}
+  @media(max-width:900px){.board-grid{grid-template-columns:1fr}}
+
+  /* ---------- 用户评价 ---------- */
+  .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .review{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;position:relative}
+  .review::before{content:"“";position:absolute;right:16px;top:2px;font-size:52px;color:#e7edf7;font-family:Georgia,serif;line-height:1}
+  .review .who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .review .who .avatar{width:34px;height:34px;font-size:14px}
+  .review .who b{font-size:14px}
+  .review .who span{font-size:11.5px;color:var(--muted);display:block}
+  .review p{font-size:13.8px;color:var(--ink-2);position:relative;z-index:1}
+  .review .stars{color:#f5a623;font-size:12.5px;letter-spacing:1px;margin-top:8px}
+  @media(max-width:760px){.review-grid{grid-template-columns:1fr}}
+
+  /* ---------- 动态 / 合作 / FAQ / 投稿 ---------- */
+  .triple{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+  .panel h3{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .panel h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .log{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:13px}
+  .log li{display:flex;gap:12px;font-size:14px;color:var(--ink-2)}
+  .log li time{font-size:12px;color:var(--muted);flex-shrink:0;width:66px;font-weight:700}
+  .partners{display:flex;flex-wrap:wrap;gap:10px}
+  .partner{border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--ink-2);background:#f8fafd}
+  .faq details{border-bottom:1px dashed var(--line);padding:12px 0}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--accent);font-weight:900;font-size:18px;flex-shrink:0}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{font-size:13.8px;color:var(--muted);margin-top:9px}
+  .submit-box{background:linear-gradient(140deg,#20304a,#334a72);color:#e9f0fb;border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+  .submit-box h3{color:#fff;font-size:18px}
+  .submit-box p{font-size:13.8px;color:#c6d3e8}
+  @media(max-width:860px){.triple{grid-template-columns:1fr}}
+
+  /* ---------- 页脚 ---------- */
+  footer{background:#1b2534;color:#b9c6d9;padding:52px 0 26px;margin-top:20px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+  .foot-brand b{color:#fff;font-size:18px;display:flex;align-items:center;gap:9px}
+  .foot-brand p{font-size:13.5px;margin-top:12px;color:#93a3ba;max-width:36ch}
+  footer h4{color:#fff;font-size:14px;margin-bottom:12px;letter-spacing:1px}
+  footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;font-size:13.5px}
+  footer ul a:hover{color:var(--accent-2)}
+  .foot-bottom{border-top:1px solid #2a374b;margin-top:36px;padding-top:20px;font-size:12.5px;color:#7f90a7;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  @media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+  /* ---------- Toast / 弹窗 / 回顶 ---------- */
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:rgba(27,37,52,.95);color:#fff;padding:11px 22px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.28s;z-index:200;max-width:86vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal-mask{position:fixed;inset:0;background:rgba(17,25,38,.55);display:none;place-items:center;z-index:180;padding:20px}
+  .modal-mask.show{display:grid}
+  .modal{background:#fff;border-radius:20px;max-width:480px;width:100%;padding:26px 26px 24px;max-height:86vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+  .modal h3{font-size:19px;margin-bottom:8px}
+  .modal p{font-size:14px;color:var(--ink-2)}
+  .modal .close{float:right;border:0;background:#f0f4fa;width:32px;height:32px;border-radius:50%;font-size:16px;color:var(--ink-2)}
+  .modal label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+  .modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;outline:none}
+  .modal input:focus,.modal textarea:focus{border-color:var(--blue)}
+  .modal .btn{margin-top:16px;width:100%;justify-content:center}
+  .to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;box-shadow:0 12px 26px rgba(27,37,52,.3);opacity:0;pointer-events:none;transition:.25s;z-index:120}
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top:hover{background:var(--accent)}
+  .search-hint{font-size:13px;color:var(--accent);font-weight:700;margin-top:10px;min-height:20px}
+  mark{background:#fff2a8;color:inherit;padding:0 2px;border-radius:3px}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="top-stack">
+  <div class="notice" role="region" aria-label="站点公告">
+    <div class="wrap">
+      <span class="tag">官方发布</span>
+      <div class="notice-list">
+        <span>新增「日韩秋冬剧集观察」专题，首批 12 支高清视频上线</span>
+        <span>2026 年度创作者招募开启，投稿入口已开放</span>
+        <span>欧日产韩国企业官网内容库完成第 7 次片源校正</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site">
+    <div class="wrap navbar">
+      <a href="#top" class="brand" aria-label="欧日产韩国官方网站首页">
+        <span class="brand-mark">欧韩</span>
+        <span>欧日产韩国<small>ORIKAN KOREA · 视频品牌官网</small></span>
+      </a>
+      <nav class="main" id="mainNav">
+        <a href="#focus" class="active">焦点内容</a>
+        <a href="#video">视频库</a>
+        <a href="#insight">关键词解析</a>
+        <a href="#topic">专题企划</a>
+        <a href="#authors">创作者</a>
+        <a href="#board">数据榜单</a>
+        <a href="#community">社区互动</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="search">
+          <input type="search" id="searchInput" placeholder="搜索日韩剧集 / 创作者" aria-label="站内搜索">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <button class="btn btn-primary" type="button" data-open="submitModal">投稿</button>
+        <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow"><i></i>欧日产韩国官方网站 · 企业级内容平台</span>
+        <h1>欧日产韩国<em>视频品牌官网</em></h1>
+        <p class="hero-lead">以原创、正版、高清为底线的日韩影像社区。我们把剧集解析、城市探索、创作幕后与文化访谈放进同一条内容生态里，让每一位观众都能找到值得反复观看的作品。</p>
+        <p class="hero-intro">作为持续运营的日韩视频品牌，我们围绕欧日产韩国这一核心阵地，为创作者与企业搭建高品质内容生态：既提供专业解说与深度测评，也保留真实、温暖的日常记录与人物访谈。</p>
+        <div class="hero-actions">
+          <a href="#video" class="btn btn-primary">进入视频库 ▶</a>
+          <a href="#insight" class="btn btn-ghost">了解关键词解析</a>
+          <button class="btn btn-ghost" type="button" data-open="shareModal">分享给同好</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>1,860+</b><span>平台原创高清视频</span></div>
+          <div class="stat"><b>126 位</b><span>签约与合作创作者</span></div>
+          <div class="stat"><b>97.4%</b><span>社区口碑好评率</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="hero-badge">本周主推 · 高清正版</span>
+        <div class="main-shot">
+          <svg viewBox="0 0 800 550" role="img" aria-label="欧日产韩国官网首屏主视觉：日韩城市夜景与播放界面的拼接构图">
+            <defs>
+              <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1b2a44"/><stop offset="0.55" stop-color="#2f4a72"/><stop offset="1" stop-color="#4f6c96"/>
+              </linearGradient>
+              <linearGradient id="hg2" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff6b5b"/><stop offset="1" stop-color="#f6d365"/>
+              </linearGradient>
+              <linearGradient id="hg3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f3f7ff" stop-opacity="0.9"/><stop offset="1" stop-color="#dbe6f7" stop-opacity="0.2"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="550" fill="url(#hg1)"/>
+            <!-- 夜空星点 -->
+            <g fill="#dfe9fb" opacity="0.7">
+              <circle cx="90" cy="70" r="2"/><circle cx="210" cy="42" r="1.6"/><circle cx="350" cy="88" r="2.2"/>
+              <circle cx="520" cy="55" r="1.5"/><circle cx="660" cy="96" r="2"/><circle cx="740" cy="48" r="1.4"/>
+            </g>
+            <!-- 天际线 -->
+            <g fill="#16233a" opacity="0.92">
+              <rect x="40" y="250" width="70" height="220"/>
+              <rect x="120" y="200" width="54" height="270"/>
+              <rect x="184" y="280" width="86" height="190"/>
+              <rect x="284" y="170" width="60" height="300"/>
+              <rect x="356" y="240" width="74" height="230"/>
+              <rect x="444" y="210" width="52" height="260"/>
+              <rect x="508" y="290" width="96" height="180"/>
+              <rect x="618" y="220" width="64" height="250"/>
+              <rect x="694" y="270" width="70" height="200"/>
+            </g>
+            <!-- 窗户灯光 -->
+            <g fill="#f6d365" opacity="0.85">
+              <rect x="132" y="222" width="10" height="12"/><rect x="152" y="222" width="10" height="12"/>
+              <rect x="132" y="252" width="10" height="12"/><rect x="152" y="282" width="10" height="12"/>
+              <rect x="298" y="196" width="11" height="13"/><rect x="320" y="196" width="11" height="13"/>
+              <rect x="298" y="232" width="11" height="13"/><rect x="320" y="268" width="11" height="13"/>
+              <rect x="368" y="266" width="10" height="12"/><rect x="392" y="266" width="10" height="12"/>
+              <rect x="368" y="300" width="10" height="12"/>
+              <rect x="632" y="246" width="10" height="12"/><rect x="654" y="246" width="10" height="12"/>
+              <rect x="632" y="282" width="10" height="12"/>
+              <rect x="710" y="294" width="10" height="12"/><rect x="732" y="294" width="10" height="12"/>
+            </g>
+            <!-- 霓虹光带 -->
+            <rect x="40" y="392" width="730" height="58" rx="12" fill="#0e1a2c" opacity="0.8"/>
+            <rect x="40" y="392" width="730" height="58" rx="12" fill="url(#hg2)" opacity="0.16"/>
+            <text x="66" y="430" fill="#ffd8d1" font-size="24" font-weight="700" font-family="sans-serif" letter-spacing="4">EU·IL KOREA FILM</text>
+            <!-- 播放卡 -->
+            <g>
+              <rect x="470" y="300" width="270" height="152" rx="16" fill="#0d1728" opacity="0.72" stroke="#9fb4d6" stroke-opacity="0.4"/>
+              <circle cx="530" cy="376" r="26" fill="#ff6b5b"/>
+              <path d="M522 364l20 12-20 12z" fill="#fff"/>
+              <rect x="572" y="352" width="140" height="9" rx="4" fill="#e8eefb" opacity="0.85"/>
+              <rect x="572" y="370" width="104" height="8" rx="4" fill="#9fb4d6" opacity="0.6"/>
+              <rect x="572" y="392" width="120" height="6" rx="3" fill="url(#hg3)" opacity="0.7"/>
+            </g>
+            <!-- 前景胶片弧 -->
+            <path d="M0 550 C170 460 300 500 430 470 C560 440 690 480 800 430 L800 550 Z" fill="#0e1a2c" opacity="0.85"/>
+            <g fill="#ff6b5b" opacity="0.9">
+              <circle cx="120" cy="512" r="5"/><circle cx="150" cy="512" r="5"/><circle cx="180" cy="512" r="5"/><circle cx="210" cy="512" r="5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-float">
+          <span class="play-dot">▶</span>
+          <div><b>《首尔深夜食堂》第 6 集上线</b><span>48 分钟 · 原创高清 · 4.2 万次观看</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 焦点内容 -->
+  <section class="sec" id="focus">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Focus / 焦点推荐</div>
+          <h2>欧日产韩国本周焦点内容</h2>
+          <p>由内容策展团队与社区投票共同选出的日韩影像精品，每一支都经过片源校对与字幕复核，保证高清、正版、值得信赖的观看体验。</p>
+        </div>
+        <a href="#video" class="btn btn-ghost">查看全部视频</a>
+      </div>
+
+      <div class="focus-grid">
+        <article class="focus-main">
+          <div class="cover">
+            <svg viewBox="0 0 800 450" role="img" aria-label="焦点内容《东京巷口的四季手记》封面：巷弄木屋与灯笼的暖色插画">
+              <defs>
+                <linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f8e2c9"/><stop offset="1" stop-color="#e9b98e"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#fg1)"/>
+              <circle cx="640" cy="100" r="58" fill="#fff3d6"/>
+              <g fill="#8c5a3c">
+                <rect x="80" y="200" width="200" height="180" rx="6"/>
+                <rect x="300" y="160" width="170" height="220" rx="6"/>
+                <rect x="500" y="230" width="220" height="150" rx="6"/>
+              </g>
+              <g fill="#5d3a26">
+                <polygon points="70,200 180,140 290,200"/>
+                <polygon points="292,160 385,110 478,160"/>
+                <polygon points="492,230 610,180 728,230"/>
+              </g>
+              <g fill="#ffd9a0">
+                <rect x="110" y="250" width="46" height="52"/><rect x="180" y="250" width="46" height="52"/>
+                <rect x="330" y="210" width="40" height="48"/><rect x="396" y="210" width="40" height="48"/>
+                <rect x="540" y="272" width="46" height="46"/><rect x="618" y="272" width="46" height="46"/>
+              </g>
+              <g fill="#d94f3d">
+                <ellipse cx="150" cy="200" rx="18" ry="26"/>
+                <ellipse cx="370" cy="160" rx="16" ry="24"/>
+                <ellipse cx="600" cy="230" rx="17" ry="25"/>
+              </g>
+              <rect y="380" width="800" height="70" fill="#6b4530" opacity="0.75"/>
+              <g stroke="#f1c9a3" stroke-width="3" opacity="0.55">
+                <line x1="0" y1="404" x2="800" y2="404"/><line x1="0" y1="424" x2="800" y2="424"/>
+              </g>
+              <text x="60" y="418" fill="#fff4e6" font-size="20" font-family="sans-serif" font-weight="700" letter-spacing="3">四季 · 手记</text>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="tag-row">
+              <span class="tag hot">焦点</span><span class="tag">城市探索</span><span class="tag">日常记录</span><span class="tag">原创高清</span>
+            </div>
+            <h3>《东京巷口的四季手记》：用一年时间，拍下一条街的呼吸</h3>
+            <p class="muted" style="margin-top:8px;font-size:14.5px">导演用十二条短片记录同一条巷弄的春夏秋冬，从清晨营业的咖啡店到深夜收摊的居酒屋。欧日产韩国独家收录导演手记与未剪辑素材，呈现更完整的在地文化影像。</p>
+            <div class="meta">
+              <span>创作者：@街角阿律</span><span>▶ 4.2 万</span><span>♥ 3,860</span><span>☆ 1,204</span><span>2026-11-24</span>
+            </div>
+            <div class="v-actions" style="justify-content:flex-start;margin-top:14px">
+              <button class="act" data-like>♥ <span>3860</span></button>
+              <button class="act" data-save>☆ 收藏</button>
+              <button class="act" data-open="reviewModal">评论</button>
+              <button class="act" data-share>分享</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="focus-side">
+          <article class="side-card">
+            <span class="side-num">01</span>
+            <div>
+              <h3>《韩剧配乐解剖课》第一季</h3>
+              <p>从 OST 编曲到情绪落点，专业音效师带你拆解韩剧怎么用一首歌让人落泪。</p>
+              <div class="meta"><span>▶ 2.9 万</span><span>知识科普</span></div>
+            </div>
+          </article>
+          <article class="side-card">
+            <span class="side-num">02</span>
+            <div>
+              <h3>《日式老铺的第十二年》</h3>
+              <p>跟拍一家东京老铺的日常经营，讲透手艺传承与内容纪录之间的取舍。</p>
+              <div class="meta"><span>▶ 1.7 万</span><span>品牌故事</span></div>
+            </div>
+          </article>
+          <article class="side-card">
+            <span class="side-num">03</span>
+            <div>
+              <h3>《首尔独立乐队练团夜》</h3>
+              <p>从调音、走位到谢幕，一场小型演出的完整幕后，适合音乐现场爱好者。</p>
+              <div class="meta"><span>▶ 1.3 万</span><span>创作幕后</span></div>
+            </div>
+          </article>
+          <article class="side-card">
+            <span class="side-num">04</span>
+            <div>
+              <h3>《一片泡菜的三代做法》</h3>
+              <p>三代人同台讲述家庭食谱的变迁，美食与情感在一锅醃料中交汇。</p>
+              <div class="meta"><span>▶ 9,820</span><span>情感故事</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 视频库 -->
+  <section class="sec alt" id="video">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Library / 视频库</div>
+          <h2>欧日产韩国高清视频库</h2>
+          <p>条目标注标签、作者、播放、点赞与收藏数据。点击「收藏」「点赞」即可在本地记录你的观看偏好。</p>
+        </div>
+        <div class="search-hint" id="searchHint" aria-live="polite"></div>
+      </div>
+
+      <div class="video-list" id="videoList">
+
+        <article class="v-item with-thumb" data-keys="东京 巷口 四季 手记 城市 探索 日韩">
+          <div class="v-thumb">
+            <svg viewBox="0 0 320 180" role="img" aria-label="视频缩略图：东京巷口四季手记的石板路与屋檐">
+              <rect width="320" height="180" fill="#dfe9f7"/>
+              <rect y="96" width="320" height="84" fill="#9db3cc"/>
+              <rect x="26" y="46" width="120" height="74" fill="#5c6f8c"/>
+              <polygon points="16,46 86,16 156,46" fill="#3f5069"/>
+              <rect x="52" y="72" width="26" height="30" fill="#ffe2ab"/>
+              <rect x="96" y="72" width="26" height="30" fill="#ffe2ab"/>
+              <rect x="186" y="62" width="108" height="58" fill="#6d809c"/>
+              <polygon points="178,62 240,34 302,62" fill="#4b5d78"/>
+              <rect x="206" y="84" width="22" height="24" fill="#ffe2ab"/>
+              <rect x="248" y="84" width="22" height="24" fill="#ffe2ab"/>
+              <ellipse cx="160" cy="152" rx="140" ry="14" fill="#7f95b0" opacity="0.7"/>
+            </svg>
+          </div>
+          <div>
+            <h3>东京巷口的四季手记 · 全十二集</h3>
+            <p class="desc">同一条街的春夏秋冬，收录导演手记、拍摄路线与在地居民访谈。</p>
+            <div class="tag-row"><span class="tag">城市探索</span><span class="tag">日常记录</span></div>
+            <div class="meta"><span>@街角阿律</span><span>▶ 4.2 万</span><span>♥ <b data-count>3860</b></span><span>☆ <b>1,204</b></span></div>
+          </div>
+          <div class="v-actions">
+            <button class="act" data-like>♥ 点赞</button>
+            <button class="act" data-save>☆ 收藏</button>
+            <button class="act" data-open="reviewModal">评论</button>
+          </div>
+        </article>
+
+        <article class="v-item" data-keys="韩剧 配乐 OST 声音 科普">
+          <div>
+            <h3>韩剧配乐解剖课：一首 OST 如何决定观众的泪点</h3>
+            <p class="desc">音效师逐帧拆解三场名场面的配乐铺陈，说明乐器进入时机与情绪曲线的对应关系。</p>
+            <div class="tag-row"><span class="tag">知识科普</span><span class="tag">教程干货</span></div>
+            <div class="meta"><span>@声场研究所</span><span>▶ 2.9 万</span><span>♥ 2,140</span><span>☆ 806</span></div>
+          </div>
+          <div class="v-actions">
+            <button class="act" data-like>♥ 点赞</button>
+            <button class="act" data-save>☆ 收藏</button>
+            <button class="act" data-open="reviewModal">评论</button>
+          </div>
+        </article>
+
+        <article class="v-item" data-keys="日式 老铺 手艺 传承 品牌故事">
+          <div>
+            <h3>日式老铺的第十二年：手艺、慢节奏与招牌的坚持</h3>
+            <p class="desc">跟拍一家东京老铺从备料到打烊，讲述手艺传承在现代城市中的现实处境。</p>
+            <div class="tag-row"><span class="tag">品牌故事</span><span class="tag">人物访谈</span></div>
+            <div class="meta"><span>@慢镜工作室</span><span>▶ 1.7 万</span><span>♥ 1,332</span><span>☆ 512</span></div>
+          </div>
+          <div class="v-actions">
+            <button class="act" data-like>♥ 点赞</button>
+            <button class="act" data-save>☆ 收藏</button>
+            <button class="act" data-open="reviewModal">评论</button>
+          </div>
+        </article>
+
+        <article class="v-item" data-keys="首尔 乐队 音乐现场 练团 幕后">
+          <div>
+            <h3>首尔独立乐队练团夜：从调音到谢幕的四小时</h3>
+            <p class="desc">完整记录一支独立乐队的排练与小型演出，包含乐手访谈与现场收音对比。</p>
+            <div class="tag-row"><span class="tag">音乐现场</span><span class="tag">创作幕后</span></div>
+            <div class="meta"><span>@鼓手尹在</span><span>▶ 1.3 万</span><span>♥ 986</span><span>☆ 402</span></div>
+          </div>
+          <div class="v-actions">
+            <button class="act" data-like>♥ 点赞</button>
+            <button class="act" data-save>☆ 收藏</button>
+            <button class="act" data-open="reviewModal">评论</button>
+          </div>
+        </article>
+
+        <article class="v-item" data-keys="泡菜 美食 烹饪 家庭 情感">
+          <div>
+            <h3>一片泡菜的三代做法：家庭食谱里的时间味道</h3>
+            <p class="desc">三代人同台制作泡菜，比较醃料比例与发酵时长，穿插关于家的短访谈。</p>
+            <div class="tag-row"><span class="tag">美食烹饪</span><span class="tag">情感故事</span></div>
+            <div class="meta"><span>@厨房里的郑</span><span>▶ 9,820</span><span>♥ 744</span><span>☆ 318</span></div>
+          </div>
+          <div class="v-actions">
+            <button class="act" data-like>♥ 点赞</button>
+            <button class="act" data-save>☆ 收藏</button>
+            <button class="act" data-open="reviewModal">评论</button>
+          </div>
+        </article>
+
+        <article class="v-item" data-keys="日韩 穿搭 生活方式 美学 都市">
+          <div>
+            <h3>东京与首尔的穿搭对照：五种通勤场景的实用搭配</h3>
+            <p class="desc">从面料、剪裁到配色，拆解日韩两座城市的通勤风格差异与可借鉴细节。</p>
+            <div class="tag-row"><span class="tag">生活方式</span><span class="tag">实用技巧</span></div>
+            <div class="meta"><span>@衣橱观察员</span><span>▶ 8,640</span><span>♥ 651</span><span>☆ 290</span></div>
+          </div>
+          <div class="v-actions">
+            <button class="act" data-like>♥ 点赞</button>
+            <button class="act" data-save>☆ 收藏</button>
+            <button class="act" data-open="reviewModal">评论</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键词解析 -->
+  <section class="sec" id="insight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Insight / 深度解析</div>
+          <h2>欧日产韩国关键词解析：一个日韩影像品牌如何被理解</h2>
+          <p>我们把「欧日产韩国」当作一个持续生长的内容命题，而不是一次性的标签。以下解析结合平台内容、创作者生态与观众反馈整理而成。</p>
+        </div>
+      </div>
+
+      <div class="parse">
+        <h3>一、从关键词到内容坐标</h3>
+        <p>「欧日产韩国」这个关键词表面上是几个地域与产地的拼接，实质指向的是一种跨区域的观看需求：观众希望在同一块屏幕上看到日本影像的细腻叙事与韩国内容的强节奏表达，也期待有人替他们完成筛选、翻译与解读。作为欧日产韩国官方网站的内容团队，我们没有把这个词简单处理成剧集搬运的标签，而是把它拆解成三个内容坐标：产地、类型与观看方式。产地决定了镜头语言与生活细节的来源，类型决定了我们如何编排焦点与专题，观看方式则决定了平台的节奏——高清片源、可回看的文字解析、可参与的社区讨论，缺一不可。</p>
+        <p>在具体执行上，每一支上线的视频都要经过三道校对：片源清晰度与音轨完整性、字幕与时间轴的准确性、以及内容立场的中立性。我们坚持原创解说与授权素材并行，避免让观众在一堆剪辑碎片里反复猜测剧情。这种看似笨拙的做法，反而让社区形成了稳定的观看习惯——观众知道在这里点开一支视频，能看到完整的背景信息，而不是被标题情绪牵着走。</p>
+
+        <h3>二、内容生态里的三种角色</h3>
+        <p>第一种角色是解读者。他们擅长把一部剧、一首歌或者一条街道背后的文化脉络讲清楚，例如《韩剧配乐解剖课》用乐器进入的时机解释情绪落点，把原本抽象的「好看」拆成可以学习的结构。第二种角色是记录者。他们扛着相机走进巷弄、菜市场、老铺与练团室，用长时间跟拍换取真实的生活质感，例如《东京巷口的四季手记》花了一整年拍同一条街。第三种角色是连接者，他们负责把创作者、企业与观众串起来，组织话题、发起投票、整理投稿，让内容生态保持持续运营的活力。</p>
+        <p>这三种角色在欧日产韩国并不是割裂的栏目，而是互相供给的关系。解读者的深度内容为记录者提供了主题线索，记录者的现场素材又成为解读者下一期节目的论据，连接者则把这些内容整理成专题和榜单，让新观众有清晰的入口。正因如此，我们更愿意把平台称作「内容生态」而不是「视频集合」——生态意味着它会生长，会有新陈代谢，也会在观众的反馈里不断调整方向。</p>
+        <div class="quote">一位长期观众在社区留言里写道：「我原本只是想找一部剧的解说，后来在这里学会怎么看镜头、怎么听配乐，甚至开始自己拍街角。」这类反馈是我们判断内容方向是否成立的重要依据。</div>
+
+        <h3>三、品质、口碑与持续运营</h3>
+        <p>谈到品质，我们更在意「可验证的细节」。例如同一部作品的不同版本，我们会标注片源来源与字幕版本；涉及历史背景的内容，会在简介里补充参考资料；涉及商业合作的专题，会明确标注合作属性。口碑不是靠一句「用户首选」堆出来的，而是靠这些细小但可检验的动作积累。我们内部有一个并不轻松的标准：一支视频如果在三个月后回看仍然站得住，才算真正进入精品内容库。</p>
+        <p>持续运营的难点在于节奏。日韩内容更新快、话题周期短，如果完全跟着热点跑，很容易把平台做成信息流；如果完全按计划走，又会错过观众的即时兴趣。我们的做法是保留一条稳定的主线栏目，同时留出机动档期给突发热点，两条线在专题页里汇合。这样一来，观众既能在固定时间等到熟悉的内容，也能在热点出现时看到及时而克制的解读。</p>
+
+        <h3>四、真实、温暖与社区的力量</h3>
+        <p>在所有方法论之上，我们最看重的仍是真实。真实意味着不夸大、不虚构，也意味着承认内容的边界——有些问题我们无法给出确定答案，就如实说明；有些素材无法获得授权，就坦诚告知并寻找替代方案。温暖则来自社区本身：有人在评论区补充了更准确的方言翻译，有人整理出拍摄地点的公共交通路线，也有人把自己的家庭食谱分享出来，回应《一片泡菜的三代做法》。这些细小的互动，让一个视频品牌拥有了企业官网之外的另一种质感。</p>
+        <p>未来一年，欧日产韩国会把更多资源投入到创作者扶持与内容校正上，包括开放更多官方素材包、增设新人榜与口碑榜、以及定期发布内容更新日志。我们希望这个关键词最终指向的不是某个单一作品，而是一种被观众信任的观看方式：在这里，你能看到认真做出来的日韩影像内容。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 专题企划 -->
+  <section class="sec alt" id="topic">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Series / 专题企划</div>
+          <h2>欧日产韩国专题企划</h2>
+          <p>专题由策展团队统一编排，包含更新状态与内容条目，方便观众按兴趣跟进。</p>
+        </div>
+      </div>
+      <div class="topic-grid">
+
+        <article class="topic">
+          <div class="tcover">
+            <svg viewBox="0 0 400 225" role="img" aria-label="专题封面：日韩秋冬剧集观察的雪夜街景插画">
+              <rect width="400" height="225" fill="#26364f"/>
+              <circle cx="320" cy="58" r="30" fill="#e8eefb" opacity="0.9"/>
+              <g fill="#16233a">
+                <rect x="26" y="120" width="70" height="90"/>
+                <rect x="110" y="96" width="58" height="114"/>
+                <rect x="182" y="132" width="80" height="78"/>
+                <rect x="276" y="108" width="66" height="102"/>
+              </g>
+              <g fill="#ffd9a0">
+                <rect x="40" y="138" width="12" height="14"/><rect x="60" y="138" width="12" height="14"/>
+                <rect x="122" y="116" width="12" height="14"/><rect x="144" y="116" width="12" height="14"/>
+                <rect x="196" y="150" width="12" height="14"/><rect x="232" y="150" width="12" height="14"/>
+                <rect x="290" y="126" width="12" height="14"/><rect x="316" y="126" width="12" height="14"/>
+              </g>
+              <g fill="#dfe9f7" opacity="0.9">
+                <circle cx="60" cy="60" r="2.5"/><circle cx="130" cy="40" r="2"/><circle cx="200" cy="70" r="2.6"/>
+                <circle cx="250" cy="34" r="2"/><circle cx="120" cy="88" r="2.2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="tbody">
+            <span class="status on">更新中 · 第 3 期</span>
+            <h3>日韩秋冬剧集观察</h3>
+            <p class="muted" style="font-size:13.6px">从剧本结构、表演调度到美术色调，系统梳理本季值得关注的日韩剧集。</p>
+            <ul>
+              <li>《寒潮之前的十二集》结构拆解</li>
+              <li>秋冬剧集的冷暖色调对照表</li>
+              <li>三位主演的表演细节访谈</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="topic">
+          <div class="tcover">
+            <svg viewBox="0 0 400 225" role="img" aria-label="专题封面：城市街角的声音地图，蓝色声波与街景线条">
+              <rect width="400" height="225" fill="#e7f0fb"/>
+              <g stroke="#9db8dc" stroke-width="2" fill="none" opacity="0.9">
+                <path d="M20 170c40-50 90-50 130 0s90 50 130 0 70-40 100-6"/>
+                <path d="M20 140c40-40 80-40 120 0s80 40 120 0 80-34 120-4"/>
+              </g>
+              <g fill="#2f6df6" opacity="0.85">
+                <circle cx="90" cy="112" r="7"/><circle cx="160" cy="86" r="5"/><circle cx="236" cy="118" r="8"/><circle cx="310" cy="92" r="5"/>
+              </g>
+              <g fill="#33415a">
+                <rect x="40" y="150" width="46" height="66" rx="3"/>
+                <rect x="106" y="170" width="36" height="46" rx="3"/>
+                <rect x="300" y="158" width="52" height="58" rx="3"/>
+              </g>
+              <text x="140" y="46" fill="#2f6df6" font-size="17" font-family="sans-serif" font-weight="700" letter-spacing="2">SOUND MAP</text>
+            </svg>
+          </div>
+          <div class="tbody">
+            <span class="status new">新上线 · 第 1 期</span>
+            <h3>城市街角的声音地图</h3>
+            <p class="muted" style="font-size:13.6px">把环境声、方言与背景音乐放在一起听，理解一座城市的生活节奏。</p>
+            <ul>
+              <li>清晨市场的声音采样</li>
+              <li>地铁站广播里的在地文化</li>
+              <li>夜间街区的声场变化记录</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="topic">
+          <div class="tcover">
+            <svg viewBox="0 0 400 225" role="img" aria-label="专题封面：创作者幕后的一天，剪辑台与时间轴图形">
+              <rect width="400" height="225" fill="#fdf1e4"/>
+              <rect x="34" y="40" width="332" height="148" rx="12" fill="#2c3d57"/>
+              <rect x="52" y="58" width="180" height="104" rx="6" fill="#3f5a80"/>
+              <circle cx="100" cy="110" r="18" fill="#ff6b5b"/>
+              <path d="M94 101l14 9-14 9z" fill="#fff"/>
+              <g fill="#ffd9a0">
+                <rect x="248" y="70" width="102" height="8" rx="4"/>
+                <rect x="248" y="88" width="78" height="8" rx="4"/>
+                <rect x="248" y="106" width="92" height="8" rx="4"/>
+              </g>
+              <rect x="248" y="132" width="102" height="30" rx="8" fill="#ff6b5b"/>
+              <text x="266" y="152" fill="#fff" font-size="13" font-family="sans-serif" font-weight="700">EXPORT</text>
+            </svg>
+          </div>
+          <div class="tbody">
+            <span class="status end">已完结 · 共 6 集</span>
+            <h3>创作者幕后的一天</h3>
+            <p class="muted" style="font-size:13.6px">从选题、拍摄到后期，完整呈现一支日韩影像内容的制作流程。</p>
+            <ul>
+              <li>选题会上的三个取舍</li>
+              <li>外拍现场的设备与收音</li>
+              <li>剪辑台前的取舍与舍弃</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 创作者 -->
+  <section class="sec" id="authors">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Creators / 创作者矩阵</div>
+          <h2>欧日产韩国创作者名录</h2>
+          <p>签约与合作创作者覆盖剧集解析、城市记录、音乐现场、美食与生活方式等垂直领域。</p>
+        </div>
+        <button class="btn btn-ghost" type="button" data-open="authorModal">作者合作说明</button>
+      </div>
+
+      <div class="authors">
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(140deg,#ff6b5b,#f6a15b)">街</div>
+          <div>
+            <h3>街角阿律 <span class="field">城市探索</span></h3>
+            <div class="nums"><span>作品 <b>86</b></span><span>粉丝 <b>12.4 万</b></span></div>
+            <p>用长时间跟拍记录街区变化，代表作《东京巷口的四季手记》。擅长把城市细节讲成有节奏的故事，镜头克制、旁白清楚，是平台最受欢迎的城市探索创作者之一。</p>
+            <button class="more" type="button" data-author="街角阿律">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(140deg,#2f6df6,#4aa8ff)">声</div>
+          <div>
+            <h3>声场研究所 <span class="field">知识科普</span></h3>
+            <div class="nums"><span>作品 <b>64</b></span><span>粉丝 <b>9.8 万</b></span></div>
+            <p>由两位音效师组成的内容小组，专注日韩影视配乐与声音设计。节目结构清晰、术语解释到位，常被观众当作入门教材反复观看。</p>
+            <button class="more" type="button" data-author="声场研究所">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(140deg,#31a463,#7ac9a0)">慢</div>
+          <div>
+            <h3>慢镜工作室 <span class="field">品牌故事</span></h3>
+            <div class="nums"><span>作品 <b>52</b></span><span>粉丝 <b>7.6 万</b></span></div>
+            <p>专注手艺人与老铺题材，擅长在安静的画面里留下信息密度。与多家日韩品牌合作拍摄过企业纪录短片，强调真实与不打扰的拍摄方式。</p>
+            <button class="more" type="button" data-author="慢镜工作室">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(140deg,#8a63f0,#c29bf5)">鼓</div>
+          <div>
+            <h3>鼓手尹在 <span class="field">音乐现场</span></h3>
+            <div class="nums"><span>作品 <b>41</b></span><span>粉丝 <b>5.9 万</b></span></div>
+            <p>独立乐队鼓手，长期记录首尔小型演出与练团日常。节目以现场收音见长，常附乐手访谈，是平台音乐类内容的重要补充。</p>
+            <button class="more" type="button" data-author="鼓手尹在">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(140deg,#e8a33d,#f6d365)">厨</div>
+          <div>
+            <h3>厨房里的郑 <span class="field">美食烹饪</span></h3>
+            <div class="nums"><span>作品 <b>73</b></span><span>粉丝 <b>8.3 万</b></span></div>
+            <p>家庭料理创作者，专注日韩家常菜与发酵食。视频以步骤清晰、失败经验如实分享著称，评论区常形成跨地域的食谱讨论。</p>
+            <button class="more" type="button" data-author="厨房里的郑">查看作者档案 →</button>
+          </div>
+        </article>
+
+        <article class="author">
+          <div class="avatar" style="background:linear-gradient(140deg,#c94f7c,#f08cb0)">衣</div>
+          <div>
+            <h3>衣橱观察员 <span class="field">生活方式</span></h3>
+            <div class="nums"><span>作品 <b>38</b></span><span>粉丝 <b>4.7 万</b></span></div>
+            <p>关注都市通勤穿搭与面料细节，擅长把抽象的审美偏好拆成可执行的搭配原则。内容偏实用，更新稳定，口碑积累扎实。</p>
+            <button class="more" type="button" data-author="衣橱观察员">查看作者档案 →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据榜单 -->
+  <section class="sec alt" id="board">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Ranking / 数据榜单</div>
+          <h2>欧日产韩国数据榜单</h2>
+          <p>榜单按近三十天的完播率、互动强度与社区评价综合计算，每日更新一次。</p>
+        </div>
+      </div>
+      <div class="board-grid">
+
+        <div class="board">
+          <h3><i></i>热度榜</h3>
+          <ol>
+            <li><span class="rk top">1</span><div><b>东京巷口的四季手记</b><span>完播率 82% · 4.2 万播放</span></div></li>
+            <li><span class="rk top">2</span><div><b>韩剧配乐解剖课</b><span>完播率 79% · 2.9 万播放</span></div></li>
+            <li><span class="rk top">3</span><div><b>日式老铺的第十二年</b><span>完播率 76% · 1.7 万播放</span></div></li>
+            <li><span class="rk">4</span><div><b>首尔独立乐队练团夜</b><span>完播率 71% · 1.3 万播放</span></div></li>
+            <li><span class="rk">5</span><div><b>一片泡菜的三代做法</b><span>完播率 69% · 9,820 播放</span></div></li>
+          </ol>
+        </div>
+
+        <div class="board two">
+          <h3><i></i>新人榜</h3>
+          <ol>
+            <li><span class="rk top">1</span><div><b>@胶片旁的朴</b><span>首月投稿 12 支，完播率 68%</span></div></li>
+            <li><span class="rk top">2</span><div><b>@夜班摄影棚</b><span>城市夜拍系列，互动增速第一</span></div></li>
+            <li><span class="rk top">3</span><div><b>@京都声音笔记</b><span>环境声专辑被三个专题收录</span></div></li>
+            <li><span class="rk">4</span><div><b>@周末腌菜会</b><span>食谱类短片，收藏率高</span></div></li>
+            <li><span class="rk">5</span><div><b>@地铁口观察</b><span>纪实短片，评价内容详实</span></div></li>
+          </ol>
+        </div>
+
+        <div class="board three">
+          <h3><i></i>口碑榜</h3>
+          <ol>
+            <li><span class="rk top">1</span><div><b>慢镜工作室</b><span>综合好评 98.1% · 内容深度高</span></div></li>
+            <li><span class="rk top">2</span><div><b>声场研究所</b><span>综合好评 97.6% · 讲解准确</span></div></li>
+            <li><span class="rk top">3</span><div><b>厨房里的郑</b><span>综合好评 96.9% · 步骤清晰</span></div></li>
+            <li><span class="rk">4</span><div><b>街角阿律</b><span>综合好评 96.4% · 画面稳定</span></div></li>
+            <li><span class="rk">5</span><div><b>衣橱观察员</b><span>综合好评 95.2% · 实用性强</span></div></li>
+          </ol>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 社区互动：评价 + 动态 + FAQ + 投稿 -->
+  <section class="sec" id="community">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Community / 社区互动</div>
+          <h2>欧日产韩国社区的声音</h2>
+          <p>观众评价、企业动态、常见问题与投稿入口都在这里，共同构成平台的社区活力。</p>
+        </div>
+      </div>
+
+      <div class="review-grid" style="margin-bottom:26px">
+
+        <article class="review">
+          <div class="who"><span class="avatar" style="background:linear-gradient(140deg,#2f6df6,#7aa7ff)">林</span><div><b>林间看片</b><span>连续观看 214 天</span></div></div>
+          <p>《东京巷口的四季手记》我看了两遍，第二遍专门关掉字幕听环境声，才发现原来咖啡店的开门声都做了保留。这种细节让我觉得平台是真的在认真对待内容。</p>
+          <div class="stars">★★★★★</div>
+        </article>
+
+        <article class="review">
+          <div class="who"><span class="avatar" style="background:linear-gradient(140deg,#ff6b5b,#f6a15b)">阿</span><div><b>阿静的深夜档</b><span>社区活跃用户</span></div></div>
+          <p>配乐解剖课对我帮助很大，之前只觉得某场戏很煽情，看完才知道是弦乐提前半拍进来的效果。希望后面能出一期专门讲环境音的。</p>
+          <div class="stars">★★★★☆</div>
+        </article>
+
+        <article class="review">
+          <div class="who"><span class="avatar" style="background:linear-gradient(140deg,#31a463,#7ac9a0)">乔</span><div><b>乔一川</b><span>投稿作者</span></div></div>
+          <p>投稿流程比预想中顺畅，编辑会给逐条修改建议，不是那种收完就消失的平台。第一次投稿就得到这样的反馈，挺意外的。</p>
+          <div class="stars">★★★★★</div>
+        </article>
+
+        <article class="review">
+          <div class="who"><span class="avatar" style="background:linear-gradient(140deg,#8a63f0,#c29bf5)">小</span><div><b>小满不加班</b><span>生活方式爱好者</span></div></div>
+          <p>通勤穿搭那期很实用，讲面料的部分尤其好。唯一的小建议是希望增加购买渠道的说明，有时候看完想找同款会比较麻烦。</p>
+          <div class="stars">★★★★☆</div>
+        </article>
+
+        <article class="review">
+          <div class="who"><span class="avatar" style="background:linear-gradient(140deg,#e8a33d,#f6d365)">汤</span><div><b>汤圆不加糖</b><span>美食内容关注者</span></div></div>
+          <p>泡菜那期看得我想给家里打电话。三代人一起做菜的画面没有刻意煽情，反而更有力量，这种克制很难得。</p>
+          <div class="stars">★★★★★</div>
+        </article>
+
+        <article class="review">
+          <div class="who"><span class="avatar" style="background:linear-gradient(140deg,#c94f7c,#f08cb0)">周</span><div><b>周末放映员</b><span>新加入观众</span></div></div>
+          <p>刚注册一周，专题页的编排很清楚，按「剧集观察」一路看下来不迷路。希望以后能加个观看记录同步的功能。</p>
+          <div class="stars">★★★★☆</div>
+        </article>
+
+      </div>
+
+      <div class="triple">
+        <div class="panel">
+          <h3><span class="dot"></span>企业动态与更新日志</h3>
+          <ul class="log">
+            <li><time>11-26</time><span>新增「城市街角的声音地图」专题，首批 3 支高清视频上线。</span></li>
+            <li><time>11-22</time><span>欧日产韩国企业官网内容库完成第 7 次片源校正，修复 14 处字幕时间轴。</span></li>
+            <li><time>11-18</time><span>2026 年度创作者招募开启，开放报名与作品上传通道。</span></li>
+            <li><time>11-11</time><span>社区口碑榜上线，按完播率与评价维度综合计算。</span></li>
+            <li><time>11-03</time><span>官方素材包更新，新增日韩城市环境音与空镜素材共 42 段。</span></li>
+          </ul>
+        </div>
+
+        <div class="panel faq">
+          <h3><span class="dot"></span>常见问题 FAQ</h3>
+          <details>
+            <summary>平台内容是否均为正版授权？</summary>
+            <p>平台解说与原创内容均为自制，引用素材在授权范围内使用，并在简介中标注来源。</p>
+          </details>
+          <details>
+            <summary>如何向欧日产韩国投稿？</summary>
+            <p>点击页头「投稿」按钮填写表单，编辑团队会在 5 个工作日内回复，并给出修改建议。</p>
+          </details>
+          <details>
+            <summary>视频支持高清下载吗？</summary>
+            <p>部分官方发布内容提供高清下载，具体以视频页标注为准，下载内容仅限个人观看使用。</p>
+          </details>
+          <details>
+            <summary>为什么有些内容标注为合作专题？</summary>
+            <p>涉及品牌合作的专题会明确标注合作属性，以保证观众知情，内容立场不受合作影响。</p>
+          </details>
+          <details>
+            <summary>如何参与社区话题与投票？</summary>
+            <p>登录后可在专题页与视频评论区参与话题讨论，平台会定期发起投票与创意挑战。</p>
+          </details>
+          <details>
+            <summary>新人榜的评选标准是什么？</summary>
+            <p>综合首月投稿数量、完播率与社区评价计算，每三十天更新一次，结果在榜单页公示。</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="triple" style="margin-top:22px">
+        <div class="panel">
+          <h3><span class="dot"></span>合作品牌与伙伴</h3>
+          <div class="partners">
+            <span class="partner">光川影像器材</span>
+            <span class="partner">东山书店</span>
+            <span class="partner">夜行唱片</span>
+            <span class="partner">木屿咖啡</span>
+            <span class="partner">海线旅宿</span>
+            <span class="partner">拾光字幕组</span>
+          </div>
+          <p class="muted" style="font-size:13.4px;margin-top:14px">我们与器材、出版、音乐、旅宿等领域的伙伴保持长期合作，共同为创作者提供拍摄与发布支持。</p>
+        </div>
+
+        <div class="submit-box">
+          <h3>把你的日韩影像故事交给我们</h3>
+          <p>无论是剧集解析、城市记录还是创作幕后，只要内容真实、信息准确，都欢迎上传投稿。编辑部会提供逐条修改建议，并协助完成字幕与片源校正。</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+            <button class="btn btn-primary" type="button" data-open="submitModal">立即投稿</button>
+            <button class="btn btn-ghost" type="button" data-open="reportModal">举报与反馈</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b><span class="brand-mark" style="width:32px;height:32px;font-size:13px;border-radius:9px">欧韩</span>欧日产韩国</b>
+        <p>欧日产韩国官方网站，专注日韩影像内容的原创视频品牌与内容生态平台。坚持正版、高清、专业，持续运营，与创作者共同成长。</p>
+      </div>
+      <div>
+        <h4>内容</h4>
+        <ul>
+          <li><a href="#focus">焦点内容</a></li>
+          <li><a href="#video">视频库</a></li>
+          <li><a href="#topic">专题企划</a></li>
+          <li><a href="#insight">关键词解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>社区</h4>
+        <ul>
+          <li><a href="#authors">创作者名录</a></li>
+          <li><a href="#board">数据榜单</a></li>
+          <li><a href="#community">评价与 FAQ</a></li>
+          <li><a href="#community">投稿入口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#community">企业动态</a></li>
+          <li><a href="#community">合作品牌</a></li>
+          <li><a href="#hero">品牌介绍</a></li>
+          <li><a href="#community">联系与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 欧日产韩国官方网站 · 版权所有 · 持续运营中</span>
+      <span>内容为原创与授权使用 · 备案号：京ICP备2026000000号-3 · 广播电视节目制作经营许可（示意）</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 评论弹窗 -->
+<div class="modal-mask" id="reviewModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <button class="close" type="button" data-close>✕</button>
+    <h3 id="reviewTitle">写下你的评论</h3>
+    <p class="muted" style="font-size:13.5px">评论会展示在社区评价区，请保持友善与具体。</p>
+    <label for="reviewName">昵称</label>
+    <input id="reviewName" type="text" placeholder="例如：周末放映员" maxlength="16">
+    <label for="reviewText">评论内容</label>
+    <textarea id="reviewText" rows="4" placeholder="说说你对这支视频的看法……" maxlength="200"></textarea>
+    <button class="btn btn-primary" type="button" id="reviewSubmit">发布评论</button>
+  </div>
+</div>
+
+<!-- 投稿弹窗 -->
+<div class="modal-mask" id="submitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <button class="close" type="button" data-close>✕</button>
+    <h3 id="submitTitle">投稿欧日产韩国</h3>
+    <p class="muted" style="font-size:13.5px">请填写基本信息，编辑团队会在 5 个工作日内联系你。</p>
+    <label for="subTitle">作品标题</label>
+    <input id="subTitle" type="text" placeholder="例如：首尔清晨市场的声音采样" maxlength="40">
+    <label for="subContact">联系方式</label>
+    <input id="subContact" type="text" placeholder="邮箱或社交账号" maxlength="40">
+    <label for="subDesc">作品简介</label>
+    <textarea id="subDesc" rows="3" placeholder="简要说明内容方向与素材来源……" maxlength="200"></textarea>
+    <button class="btn btn-primary" type="button" id="submitSend">提交投稿</button>
+  </div>
+</div>
+
+<!-- 分享弹窗 -->
+<div class="modal-mask" id="shareModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="close" type="button" data-close>✕</button>
+    <h3 id="shareTitle">分享给同好</h3>
+    <p class="muted" style="font-size:13.5px">复制链接或选择分享渠道，把欧日产韩国推荐给朋友。</p>
+    <label for="shareLink">页面链接</label>
+    <input id="shareLink" type="text" readonly>
+    <button class="btn btn-primary" type="button" id="copyLink">复制链接</button>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn btn-ghost" type="button" data-share-channel="微信" style="flex:1;justify-content:center">微信</button>
+      <button class="btn btn-ghost" type="button" data-share-channel="微博" style="flex:1;justify-content:center">微博</button>
+      <button class="btn btn-ghost" type="button" data-share-channel="QQ" style="flex:1;justify-content:center">QQ</button>
+    </div>
+  </div>
+</div>
+
+<!-- 举报弹窗 -->
+<div class="modal-mask" id="reportModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <button class="close" type="button" data-close>✕</button>
+    <h3 id="reportTitle">举报与反馈</h3>
+    <p class="muted" style="font-size:13.5px">如果发现内容错误、侵权或不当信息，请告诉我们。</p>
+    <label for="reportType">问题类型</label>
+    <input id="reportType" type="text" placeholder="例如：字幕错误 / 素材授权 / 其他" maxlength="30">
+    <label for="reportDesc">详细说明</label>
+    <textarea id="reportDesc" rows="3" placeholder="请描述具体位置与问题……" maxlength="200"></textarea>
+    <button class="btn btn-primary" type="button" id="reportSend">提交反馈</button>
+  </div>
+</div>
+
+<!-- 作者弹窗 -->
+<div class="modal-mask" id="authorModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+    <button class="close" type="button" data-close>✕</button>
+    <h3 id="authorTitle">作者档案</h3>
+    <p id="authorBody" class="muted" style="font-size:14px">点击创作者卡片上的「查看作者档案」可查看具体信息。</p>
+    <button class="btn btn-primary" type="button" data-close>知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航 */
+  var burger = document.getElementById('burger');
+  var mainNav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 960){
+      mainNav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* 搜索反馈 */
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  var searchBtn = document.getElementById('searchBtn');
+  var videoItems = Array.prototype.slice.call(document.querySelectorAll('#videoList .v-item'));
+
+  function runSearch(){
+    var q = searchInput.value.trim();
+    if(!q){
+      videoItems.forEach(function(item){ item.style.display = ''; });
+      searchHint.textContent = '';
+      return;
+    }
+    var hit = 0;
+    videoItems.forEach(function(item){
+      var text = (item.textContent + ' ' + (item.getAttribute('data-keys')||'')).toLowerCase();
+      var match = text.indexOf(q.toLowerCase()) !== -1;
+      item.style.display = match ? '' : 'none';
+      if(match) hit++;
+    });
+    searchHint.textContent = hit ? ('找到 ' + hit + ' 条与「' + q + '」相关的视频内容') : ('没有找到与「' + q + '」相关的内容，试试“东京”“配乐”或“泡菜”');
+    if(hit) {
+      document.getElementById('video').scrollIntoView({behavior:'smooth'});
+    }
+  }
+  searchBtn.addEventListener('click', runSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); runSearch(); }
+  });
+
+  /* 点赞 / 收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('[data-like]');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('span');
+      var liked = likeBtn.classList.toggle('liked');
+      if(numEl){
+        var n = parseInt(numEl.textContent.replace(/[^0-9]/g,''),10) || 0;
+        n = liked ? n + 1 : Math.max(n - 1, 0);
+        numEl.textContent = n;
+      }
+      toast(liked ? '已点赞，感谢支持原创内容' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('[data-save]');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏，可在个人中心查看' : '已取消收藏');
+      return;
+    }
+    var shareBtn = e.target.closest('[data-share]');
+    if(shareBtn){ openModal('shareModal'); return; }
+
+    var opener = e.target.closest('[data-open]');
+    if(opener){ openModal(opener.getAttribute('data-open')); return; }
+
+    var closer = e.target.closest('[data-close]');
+    if(closer){ closeAll(); return; }
+
+    var authorBtn = e.target.closest('[data-author]');
+    if(authorBtn){
+      var name = authorBtn.getAttribute('data-author') || '创作者';
+      document.getElementById('authorTitle').textContent = name + ' · 作者档案';
+      document.getElementById('authorBody').textContent = '这是欧日产韩国官方网站的创作者档案入口。' + name + ' 的完整作品列表、创作手记与合作方式，可在创作者页查看。平台为签约作者提供片源校正、字幕支持与专题推荐资源。';
+      openModal('authorModal');
+      return;
+    }
+
+    var channelBtn = e.target.closest('[data-share-channel]');
+    if(channelBtn){
+      toast('已生成「' + channelBtn.getAttribute('data-share-channel') + '」分享卡片');
+      return;
+    }
+  });
+
+  /* 弹窗 */
+  var masks = Array.prototype.slice.call(document.querySelectorAll('.modal-mask'));
+  function openModal(id){
+    closeAll();
+    var m = document.getElementById(id);
+    if(!m) return;
+    m.classList.add('show');
+    if(id === 'shareModal'){
+      var link = document.getElementById('shareLink');
+      link.value = '欧日产韩国官方网站 · 日韩影像内容社区';
+    }
+    var first = m.querySelector('input, textarea, button');
+    if(first) setTimeout(function(){ try{ first.focus(); }catch(err){} }, 60);
+  }
+  function closeAll(){
+    masks.forEach(function(m){ m.classList.remove('show'); });
+  }
+  masks.forEach(function(mask){
+    mask.addEventListener('click', function(e){
+      if(e.target === mask) closeAll();
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAll();
+  });
+
+  /* 评论提交 */
+  document.getElementById('reviewSubmit').addEventListener('click', function(){
+    var name = document.getElementById('reviewName').value.trim();
+    var text = document.getElementById('reviewText').value.trim();
+    if(!name || !text){
+      toast('请填写昵称和评论内容');
+      return;
+    }
+    var grid = document.querySelector('.review-grid');
+    var card = document.createElement('article');
+    card.className = 'review';
+    card.innerHTML = '<div class="who"><span class="avatar" style="background:linear-gradient(140deg,#2f6df6,#8ab3ff)">' +
+      name.charAt(0) + '</span><div><b></b><span>刚刚加入讨论</span></div></div><p></p><div class="stars">★★★★★</div>';
+    card.querySelector('b').textContent = name;
+    card.querySelector('p').textContent = text;
+    grid.insertBefore(card, grid.firstChild);
+    document.getElementById('reviewName').value = '';
+    document.getElementById('reviewText').value = '';
+    closeAll();
+    toast('评论已发布，感谢你的社区参与');
+  });
+
+  /* 投稿提交 */
+  document.getElementById('submitSend').addEventListener('click', function(){
+    var t = document.getElementById('subTitle').value.trim();
+    var c = document.getElementById('subContact').value.trim();
+    if(!t || !c){
+      toast('请填写作品标题与联系方式');
+      return;
+    }
+    document.getElementById('subTitle').value = '';
+    document.getElementById('subContact').value = '';
+    document.getElementById('subDesc').value = '';
+    closeAll();
+    toast('投稿已提交，编辑部将在 5 个工作日内回复');
+  });
+
+  /* 举报提交 */
+  document.getElementById('reportSend').addEventListener('click', function(){
+    var type = document.getElementById('reportType').value.trim();
+    if(!type){
+      toast('请填写问题类型');
+      return;
+    }
+    document.getElementById('reportType').value = '';
+    document.getElementById('reportDesc').value = '';
+    closeAll();
+    toast('反馈已收到，我们会尽快核实处理');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var text = '欧日产韩国官方网站 · 日韩影像内容社区';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast('链接已复制，快去分享吧');
+      }).catch(function(){
+        toast('复制失败，请手动复制');
+      });
+    } else {
+      toast('当前环境不支持自动复制，请手动复制');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 620){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.main a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 180;
+    var idx = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }, {passive:true});
+
+})();
+</script>
+</body>
+                                                                </html>
